@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f4">
+    <meta name="description" content="A private classroom message board for approved users.">
+    <title>Ohanashi Kagawa | Community board</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/js/app.js" defer></script>
+    <script src="/js/auth.js" defer></script>
+    <script src="/js/location.js" defer></script>
+    <script src="/js/board.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Ohanashi Kagawa home">
+        <span class="brand-mark" aria-hidden="true">話</span>
+        <span><strong>ohanasikagawa</strong><small id="brand-tagline">local voices, shared kindly</small></span>
+      </a>
+      <div class="header-actions">
+        <label class="sr-only" for="language-select">Language</label>
+        <select id="language-select" class="language-select" aria-label="Language">
+          <option value="en">English</option>
+          <option value="ja">日本語</option>
+        </select>
+        <button id="signout-button" class="button button-quiet hidden" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="auth-view" class="auth-layout">
+        <div class="intro-panel">
+          <p class="eyebrow" id="intro-eyebrow">A small community board</p>
+          <h1 id="intro-title">Good conversations<br>start close to home.</h1>
+          <p class="intro-copy" id="intro-copy">A shared space for our approved classroom community. Read, post, and share only what feels comfortable.</p>
+          <div class="intro-note"><span aria-hidden="true">●</span><span id="intro-private">Private to approved members</span></div>
+        </div>
+        <div class="auth-card">
+          <div class="auth-tabs" role="tablist" aria-label="Account options">
+            <button id="signin-tab" class="auth-tab active" type="button" role="tab" aria-selected="true">Sign in</button>
+            <button id="signup-tab" class="auth-tab" type="button" role="tab" aria-selected="false">Create account</button>
+          </div>
+          <form id="signin-form" class="auth-form">
+            <h2>Welcome back</h2>
+            <p class="muted">Sign in to see the community board.</p>
+            <label for="signin-email">Email address</label>
+            <input id="signin-email" name="email" type="email" autocomplete="email" required maxlength="254">
+            <label for="signin-password">Password</label>
+            <input id="signin-password" name="password" type="password" autocomplete="current-password" required maxlength="128">
+            <button class="button button-primary full-width" type="submit">Sign in</button>
+          </form>
+          <form id="signup-form" class="auth-form hidden">
+            <h2>Join the board</h2>
+            <p class="muted">New accounts need teacher approval before board access.</p>
+            <label for="signup-name">Display name</label>
+            <input id="signup-name" name="displayName" autocomplete="name" required maxlength="40">
+            <label for="signup-email">Email address</label>
+            <input id="signup-email" name="email" type="email" autocomplete="email" required maxlength="254">
+            <label for="signup-password">Password <span class="field-hint">8 characters or more</span></label>
+            <input id="signup-password" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128">
+            <button class="button button-primary full-width" type="submit">Create account</button>
+          </form>
+          <p id="auth-message" class="status-message" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section id="pending-view" class="state-card hidden" aria-live="polite">
+        <span class="state-icon" aria-hidden="true">◷</span>
+        <p class="eyebrow" id="pending-eyebrow">Almost there</p>
+        <h1>Waiting for approval</h1>
+        <p>Your account is registered, but a teacher needs to approve it before you can read or post.</p>
+        <button id="pending-refresh" class="button button-secondary" type="button">Check approval</button>
+      </section>
+
+      <section id="board-view" class="board-layout hidden">
+        <div class="board-heading">
+          <div>
+            <p class="eyebrow">Our community</p>
+            <h1>Shared board</h1>
+            <p class="muted">A thoughtful note can make someone’s day.</p>
+          </div>
+          <button id="refresh-button" class="button button-secondary" type="button" aria-label="Refresh posts">Refresh</button>
+        </div>
+        <div id="admin-panel" class="admin-panel hidden">
+          <div class="admin-heading">
+            <div><p class="eyebrow">Teacher tools</p><h2>Account approvals</h2></div>
+            <button id="admin-refresh" class="button button-quiet" type="button">Refresh list</button>
+          </div>
+          <div id="admin-list" class="admin-list"></div>
+        </div>
+        <div class="board-columns">
+          <aside class="composer-card">
+            <p class="eyebrow">Add to the board</p>
+            <h2>What would you like to share?</h2>
+            <form id="post-form">
+              <label class="sr-only" id="post-content-label" for="post-content">Your message</label>
+              <textarea id="post-content" name="content" rows="5" maxlength="2000" placeholder="Write a kind note, a question, or something you noticed…" required></textarea>
+              <div class="character-row"><span id="audience-hint">Shared with approved members</span><span id="character-count">0 / 2000</span></div>
+              <details class="location-details">
+                <summary><span aria-hidden="true">⌖</span> <span id="location-summary">Add an approximate area (optional)</span></summary>
+                <p class="location-help" id="location-help">Type a broad area yourself, such as a town or neighborhood. Don’t enter an address or exact location.</p>
+                <label id="location-label" for="location-area">Approximate area</label>
+                <input id="location-area" name="locationArea" maxlength="80" placeholder="e.g. Takamatsu">
+              </details>
+              <button class="button button-primary full-width" type="submit">Post message <span aria-hidden="true">↗</span></button>
+            </form>
+            <p id="post-message" class="status-message" role="status" aria-live="polite"></p>
+          </aside>
+          <section class="feed-section" aria-labelledby="feed-title">
+            <div class="feed-heading">
+              <h2 id="feed-title">Recent messages</h2>
+              <div class="feed-controls">
+                <div class="filter-tabs" role="group" aria-label="Message filter">
+                  <button id="all-posts-filter" class="filter-tab active" type="button" aria-pressed="true">All messages</button>
+                  <button id="my-posts-filter" class="filter-tab" type="button" aria-pressed="false">My Messages</button>
+                </div>
+                <span id="post-total" class="post-total"></span>
+              </div>
+            </div>
+            <div id="post-list" class="post-list" aria-live="polite"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+    <footer><span>ohanasikagawa</span><span id="footer-privacy">Share kindly. Keep personal details private.</span></footer>
+  </body>
+</html>
